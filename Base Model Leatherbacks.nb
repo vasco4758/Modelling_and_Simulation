@@ -1,0 +1,1502 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     64607,       1492]
+NotebookOptionsPosition[     61758,       1443]
+NotebookOutlinePosition[     62188,       1460]
+CellTagsIndexPosition[     62145,       1457]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Base Model", "Title",
+ CellChangeTimes->{{4.004174700232782*^9, 4.004174708079289*^9}, {
+  4.004174855772684*^9, 4.004174884469266*^9}, {4.004174954609708*^9, 
+  4.0041749655744658`*^9}, {4.004174999560182*^9, 4.00417501989472*^9}, {
+  4.004175167240724*^9, 4.004175190730949*^9}, {4.0045282862763386`*^9, 
+  4.00452828743408*^9}},ExpressionUUID->"7e8fc958-8eb3-48dc-9cab-\
+3ff8f763c2c0"],
+
+Cell[TextData[{
+ StyleBox["Lotka-Volterra Model",
+  FontWeight->"Bold"],
+ "\nj = Jellyfish population (j)\nl = Leatherback turtles population (l)\n\
+\[Alpha] = Birth rate of jellyfish (1/time)\n\[Beta] = Predation rate of \
+leatherback turtles (1/ [l]\[CenterDot]time) \n\[Delta] = Rate of \
+transformation of jellyfish eaten to new leatherbacks (1/ \
+[j]\[CenterDot]time) \n\[Eta] = Rate of leatherbacks dying in the absence of \
+jellyfish (natural) (1/time)\nK = Carrying capacity of jellyfish, the maximum \
+number of jellyfish the environment can support (j)\n\nThese are the \
+variables we have chosen and for each their respective units. The \
+introduction of a carrying capacity (K) in the base model means the growth of \
+the jellyfish population is logistic and not exponential e.g. to infinity, \
+this is more realistic as in the wild, factors like space and food will \
+create an upper limit to the population of jellyfish even if there are no \
+predators, leatherbacks in this case. \n"
+}], "Text",
+ CellChangeTimes->{{4.004174700232782*^9, 4.004174708079289*^9}, {
+   4.004174855772684*^9, 4.004174884469266*^9}, {4.004174954609708*^9, 
+   4.0041749655744658`*^9}, {4.004174999560182*^9, 4.00417501989472*^9}, {
+   4.004175167240724*^9, 4.004175300429905*^9}, 4.004175346598398*^9, {
+   4.004175379334709*^9, 4.004175485311791*^9}, {4.0041757142686167`*^9, 
+   4.004175717443204*^9}, {4.004176479735026*^9, 4.0041764901360207`*^9}, {
+   4.004177587098669*^9, 4.004177628828026*^9}, {4.0041776664590063`*^9, 
+   4.004177673391996*^9}, {4.0041777360521812`*^9, 4.0041777381524067`*^9}, {
+   4.004523578366989*^9, 4.004523692461399*^9}, {4.0045258497032146`*^9, 
+   4.004525868896757*^9}, {4.0045260802145424`*^9, 4.004526086415169*^9}, {
+   4.004527849937834*^9, 4.00452793405093*^9}, {4.004528153577305*^9, 
+   4.0045282781436424`*^9}},ExpressionUUID->"f152c665-6975-40e0-b8ae-\
+965341d2667f"],
+
+Cell[BoxData[{
+ RowBox[{
+  FractionBox["dj", "dt"], " ", "=", " ", 
+  RowBox[{
+   RowBox[{"\[Alpha]j", 
+    RowBox[{"(", 
+     RowBox[{"1", " ", "-", " ", 
+      FractionBox["j", "K"]}], ")"}]}], "-", " ", "\[Beta]jl"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   FractionBox["dl", "dt"], " ", "=", " ", 
+   RowBox[{"\[Delta]jl", " ", "-", "\[Eta]l"}]}], 
+  "  "}], "\[IndentingNewLine]"}], "Text",
+ CellChangeTimes->{{4.004174700232782*^9, 4.004174708079289*^9}, {
+   4.004174855772684*^9, 4.004174884469266*^9}, {4.004174954609708*^9, 
+   4.0041749655744658`*^9}, {4.004174999560182*^9, 4.00417501989472*^9}, 
+   4.004175167240724*^9, {4.0041755129435663`*^9, 4.004175620136404*^9}, {
+   4.004175722618823*^9, 4.0041757556214237`*^9}, {4.004175812487496*^9, 
+   4.0041758544644537`*^9}, {4.0041759161303787`*^9, 
+   4.0041759887689734`*^9}, {4.004176026178166*^9, 4.004176040940819*^9}, {
+   4.004176073929775*^9, 4.0041762414589443`*^9}, {4.004176331168689*^9, 
+   4.0041763317161417`*^9}, {4.0041764430042553`*^9, 4.00417646343725*^9}, {
+   4.004177075417437*^9, 4.00417709289673*^9}, 4.0041771240626707`*^9, {
+   4.004523507706896*^9, 4.0045235215377216`*^9}, 4.0045258359106503`*^9, {
+   4.0045279930131264`*^9, 4.0045280211409016`*^9}, 4.004530996426388*^9},
+ CellLabel->"",ExpressionUUID->"ef373825-679e-48be-b2be-caed86732221"],
+
+Cell[TextData[{
+ StyleBox["Dimensional Time Evolution for Base Model\n",
+  FontWeight->"Bold"],
+ "The parameter values below are illustrative, chosen so that \[CapitalGamma] \
+= \[Eta]/\[Alpha] = 0.1 and J\[Infinity] = \[Delta]K/\[Eta] = 3. The initial \
+populations j(0) = l(0) = 500 correspond to J(0) = L(0) = 0.5, so this is the \
+same solution as the first non-dimensional case below, shown in real units. \
+The dashed lines mark the predicted equilibrium j* = \[Eta]/\[Delta] and l* = \
+(\[Alpha]/\[Beta])(1 \[Minus] \[Eta]/(\[Delta]K)).",
+ StyleBox["\n",
+  FontWeight->"Bold"]
+}], "Text",
+ CellChangeTimes->{{4.004174700232782*^9, 4.004174708079289*^9}, {
+   4.004174855772684*^9, 4.004174884469266*^9}, {4.004174954609708*^9, 
+   4.0041749655744658`*^9}, {4.004174999560182*^9, 4.00417501989472*^9}, 
+   4.004175167240724*^9, {4.0041755129435663`*^9, 4.004175620136404*^9}, {
+   4.004175722618823*^9, 4.0041757556214237`*^9}, {4.004175812487496*^9, 
+   4.0041758544644537`*^9}, {4.0041759161303787`*^9, 
+   4.0041759887689734`*^9}, {4.004176026178166*^9, 4.004176040940819*^9}, {
+   4.004176073929775*^9, 4.0041762414589443`*^9}, {4.004176331168689*^9, 
+   4.0041763317161417`*^9}, {4.0041764430042553`*^9, 4.00417646343725*^9}, {
+   4.004177075417437*^9, 4.0041771404472303`*^9}, 4.0041771930932903`*^9, {
+   4.0041774989814367`*^9, 4.004177558648821*^9}, {4.004523666639984*^9, 
+   4.004523679381775*^9}, {4.004523743995556*^9, 4.004523794713564*^9}, {
+   4.0045238511528397`*^9, 4.00452385160861*^9}, {4.0045238999845543`*^9, 
+   4.0045240239613514`*^9}, {4.0045256603350067`*^9, 
+   4.0045256974086857`*^9}, {4.0045257778203583`*^9, 4.004525825430359*^9}, {
+   4.004525872881008*^9, 4.0045260047271595`*^9}, {4.00452606504282*^9, 
+   4.0045260741652107`*^9}, {4.004528099131443*^9, 4.004528099131443*^9}, {
+   4.004695552359974*^9, 4.00469557474292*^9}, {4.0046957875732517`*^9, 
+   4.0046958168564377`*^9}, 
+   4.004695861332569*^9},ExpressionUUID->"3a477845-bd33-4dfb-8d51-\
+74df711d1a6b"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"fDim", "=", 
+    RowBox[{"Function", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+       "\[Alpha]", ",", "\[Beta]", ",", "\[Delta]", ",", "\[Eta]", ",", "K", ",",
+         "j", ",", "l"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"\[Alpha]", " ", "j", " ", 
+          RowBox[{"(", 
+           RowBox[{"1", "-", 
+            RowBox[{"j", "/", "K"}]}], ")"}]}], "-", 
+         RowBox[{"\[Beta]", " ", "j", " ", "l"}]}], ",", 
+        RowBox[{
+         RowBox[{"\[Delta]", " ", "j", " ", "l"}], "-", 
+         RowBox[{"\[Eta]", " ", "l"}]}]}], "}"}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"simulateDim", "[", 
+    RowBox[{
+    "a_", ",", "b_", ",", "d_", ",", "e_", ",", "k_", ",", "j0_", ",", "l0_", 
+     ",", "tmax_"}], "]"}], ":=", 
+   RowBox[{"First", "@", 
+    RowBox[{"NDSolve", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Thread", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"jd", "'"}], "[", "t", "]"}], ",", 
+            RowBox[{
+             RowBox[{"ld", "'"}], "[", "t", "]"}]}], "}"}], "==", 
+          RowBox[{"fDim", "[", 
+           RowBox[{"a", ",", "b", ",", "d", ",", "e", ",", "k", ",", 
+            RowBox[{"jd", "[", "t", "]"}], ",", 
+            RowBox[{"ld", "[", "t", "]"}]}], "]"}]}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"jd", "[", "0", "]"}], "==", "j0"}], ",", 
+        RowBox[{
+         RowBox[{"ld", "[", "0", "]"}], "==", "l0"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"jd", ",", "ld"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"t", ",", "0", ",", "tmax"}], "}"}]}], "]"}]}]}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{"equilibriumDim", "[", 
+   RowBox[{"a_", ",", "b_", ",", "d_", ",", "e_", ",", "k_"}], "]"}], ":=", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"Min", "[", 
+     RowBox[{
+      RowBox[{"e", "/", "d"}], ",", "k"}], "]"}], ",", 
+    RowBox[{"Max", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"a", "/", "b"}], ")"}], " ", 
+       RowBox[{"(", 
+        RowBox[{"1", "-", 
+         RowBox[{"e", "/", 
+          RowBox[{"(", 
+           RowBox[{"d", " ", "k"}], ")"}]}]}], ")"}]}], ",", "0"}], "]"}]}], 
+   "}"}]}]}], "Input",
+ CellChangeTimes->{4.0046958863548527`*^9},
+ CellLabel->"In[5]:=",ExpressionUUID->"4314376e-bc67-7e4a-9fdb-c4a35f35169a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"sol", ",", "eq"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"sol", "=", 
+       RowBox[{"simulateDim", "[", 
+        RowBox[{
+        "a", ",", "b", ",", "d", ",", "e", ",", "k", ",", "j0", ",", "l0", ",",
+          "tmax"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"eq", "=", 
+       RowBox[{"equilibriumDim", "[", 
+        RowBox[{"a", ",", "b", ",", "d", ",", "e", ",", "k"}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Column", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Plot", "[", 
+          RowBox[{
+           RowBox[{"Evaluate", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"jd", "[", "t", "]"}], ",", 
+               RowBox[{"ld", "[", "t", "]"}]}], "}"}], "/.", " ", "sol"}], 
+            "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"t", ",", "0", ",", "tmax"}], "}"}], ",", 
+           RowBox[{"PlotStyle", "->", 
+            RowBox[{"{", 
+             RowBox[{"Blue", ",", "Red"}], "}"}]}], ",", 
+           RowBox[{"PlotLegends", "->", 
+            RowBox[{"{", 
+             
+             RowBox[{"\"\<j (jellyfish)\>\"", 
+              ",", "\"\<l (leatherback turtles)\>\""}], "}"}]}], ",", 
+           RowBox[{"AxesLabel", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<t (years)\>\"", ",", "\"\<Population\>\""}], 
+             "}"}]}], ",", 
+           RowBox[{"PlotRange", "->", "All"}], ",", 
+           RowBox[{"GridLines", "->", 
+            RowBox[{"{", 
+             RowBox[{"None", ",", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"eq", "[", 
+                   RowBox[{"[", "1", "]"}], "]"}], ",", 
+                  RowBox[{"Directive", "[", 
+                   RowBox[{"Blue", ",", "Dashed"}], "]"}]}], "}"}], ",", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"eq", "[", 
+                   RowBox[{"[", "2", "]"}], "]"}], ",", 
+                  RowBox[{"Directive", "[", 
+                   RowBox[{"Red", ",", "Dashed"}], "]"}]}], "}"}]}], "}"}]}], 
+             "}"}]}], ",", 
+           RowBox[{"ImageSize", "->", "450"}]}], "]"}], ",", 
+         RowBox[{"Row", "[", 
+          RowBox[{"{", 
+           RowBox[{"\"\<\[CapitalGamma] = \[Eta]/\[Alpha] = \>\"", ",", 
+            RowBox[{"NumberForm", "[", 
+             RowBox[{
+              RowBox[{"e", "/", "a"}], ",", "3"}], "]"}], 
+            ",", "\"\<      J\[Infinity] = \[Delta]K/\[Eta] = \>\"", ",", 
+            RowBox[{"NumberForm", "[", 
+             RowBox[{
+              RowBox[{"d", " ", 
+               RowBox[{"k", "/", "e"}]}], ",", "3"}], "]"}]}], "}"}], "]"}]}],
+         "}"}], "]"}]}]}], "]"}], ",", 
+   RowBox[{"Style", "[", 
+    RowBox[{"\"\<Parameters\>\"", ",", "Bold"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"a", ",", "1", ",", "\"\<\[Alpha]\>\""}], "}"}], ",", "0.1", ",",
+      "3", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"b", ",", "0.001", ",", "\"\<\[Beta]\>\""}], "}"}], ",", 
+     "0.0001", ",", "0.01", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"d", ",", "0.0001", ",", "\"\<\[Delta]\>\""}], "}"}], ",", 
+     "0.00001", ",", "0.001", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"e", ",", "0.1", ",", "\"\<\[Eta]\>\""}], "}"}], ",", "0.01", ",",
+      "1", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"k", ",", "3000", ",", "\"\<K\>\""}], "}"}], ",", "500", ",", 
+     "10000", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   "Delimiter", ",", 
+   RowBox[{"Style", "[", 
+    RowBox[{"\"\<Initial conditions\>\"", ",", "Bold"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"j0", ",", "500", ",", "\"\<j(0)\>\""}], "}"}], ",", "10", ",", 
+     "5000", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"l0", ",", "500", ",", "\"\<l(0)\>\""}], "}"}], ",", "10", ",", 
+     "2000", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   "Delimiter", ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"tmax", ",", "200", ",", "\"\<t max (years)\>\""}], "}"}], ",", 
+     "20", ",", "500", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"SaveDefinitions", "->", "True"}]}], "]"}]], "Input",
+ CellChangeTimes->{4.004695945612356*^9},
+ CellLabel->"In[15]:=",ExpressionUUID->"af36dda9-b463-cb47-9dc2-8088f0fd51ff"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`a$$ = 1, $CellContext`b$$ = 
+    0.001, $CellContext`d$$ = 0.0001, $CellContext`e$$ = 
+    0.1, $CellContext`j0$$ = 500, $CellContext`k$$ = 3000, $CellContext`l0$$ =
+     500, $CellContext`tmax$$ = 200, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{
+      Hold[
+       Style["Parameters", Bold]], Manipulate`Dump`ThisIsNotAControl, 
+      ControlType -> None}, {{
+       Hold[$CellContext`a$$], 1, "\[Alpha]"}, 0.1, 3, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`b$$], 0.001, "\[Beta]"}, 0.0001, 0.01, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`d$$], 0.0001, "\[Delta]"}, 0.00001, 0.001, 
+      ControlType -> Manipulator}, {{
+       Hold[$CellContext`e$$], 0.1, "\[Eta]"}, 0.01, 1, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`k$$], 3000, "K"}, 500, 10000, ControlType -> 
+      Manipulator}, {
+      Hold[
+       Style["Initial conditions", Bold]], Manipulate`Dump`ThisIsNotAControl, 
+      ControlType -> None}, {{
+       Hold[$CellContext`j0$$], 500, "j(0)"}, 10, 5000, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`l0$$], 500, "l(0)"}, 10, 2000, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`tmax$$], 200, "t max (years)"}, 20, 500, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    490.4639113998414, {108.25465799196728`, 112.84020503516415`}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`a$$ = 1, $CellContext`b$$ = 
+        0.001, $CellContext`d$$ = 0.0001, $CellContext`e$$ = 
+        0.1, $CellContext`j0$$ = 500, $CellContext`k$$ = 
+        3000, $CellContext`l0$$ = 500, $CellContext`tmax$$ = 200}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`sol$, $CellContext`eq$}, $CellContext`sol$ = \
+$CellContext`simulateDim[$CellContext`a$$, $CellContext`b$$, \
+$CellContext`d$$, $CellContext`e$$, $CellContext`k$$, $CellContext`j0$$, \
+$CellContext`l0$$, $CellContext`tmax$$]; $CellContext`eq$ = \
+$CellContext`equilibriumDim[$CellContext`a$$, $CellContext`b$$, \
+$CellContext`d$$, $CellContext`e$$, $CellContext`k$$]; Column[{
+           Plot[
+            Evaluate[
+             ReplaceAll[{
+               $CellContext`jd[$CellContext`t], 
+               $CellContext`ld[$CellContext`t]}, $CellContext`sol$]], \
+{$CellContext`t, 0, $CellContext`tmax$$}, PlotStyle -> {Blue, Red}, 
+            PlotLegends -> {"j (jellyfish)", "l (leatherback turtles)"}, 
+            AxesLabel -> {"t (years)", "Population"}, PlotRange -> All, 
+            GridLines -> {None, {{
+                Part[$CellContext`eq$, 1], 
+                Directive[Blue, Dashed]}, {
+                Part[$CellContext`eq$, 2], 
+                Directive[Red, Dashed]}}}, ImageSize -> 450], 
+           Row[{"\[CapitalGamma] = \[Eta]/\[Alpha] = ", 
+             NumberForm[$CellContext`e$$/$CellContext`a$$, 3], 
+             "      J\[Infinity] = \[Delta]K/\[Eta] = ", 
+             
+             NumberForm[$CellContext`d$$ ($CellContext`k$$/$CellContext`e$$), 
+              3]}]}]], "Specifications" :> {
+        Style[
+        "Parameters", Bold], {{$CellContext`a$$, 1, "\[Alpha]"}, 0.1, 3, 
+         Appearance -> "Labeled"}, {{$CellContext`b$$, 0.001, "\[Beta]"}, 
+         0.0001, 0.01, Appearance -> 
+         "Labeled"}, {{$CellContext`d$$, 0.0001, "\[Delta]"}, 0.00001, 0.001, 
+         Appearance -> "Labeled"}, {{$CellContext`e$$, 0.1, "\[Eta]"}, 0.01, 
+         1, Appearance -> "Labeled"}, {{$CellContext`k$$, 3000, "K"}, 500, 
+         10000, Appearance -> "Labeled"}, Delimiter, 
+        Style[
+        "Initial conditions", Bold], {{$CellContext`j0$$, 500, "j(0)"}, 10, 
+         5000, Appearance -> "Labeled"}, {{$CellContext`l0$$, 500, "l(0)"}, 
+         10, 2000, Appearance -> "Labeled"}, 
+        Delimiter, {{$CellContext`tmax$$, 200, "t max (years)"}, 20, 500, 
+         Appearance -> "Labeled"}}, "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      769.3039584655762, {129.97332986696725`, 134.55887691016412`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>({$CellContext`simulateDim[
+         Pattern[$CellContext`a, 
+          Blank[]], 
+         Pattern[$CellContext`b, 
+          Blank[]], 
+         Pattern[$CellContext`d, 
+          Blank[]], 
+         Pattern[$CellContext`e, 
+          Blank[]], 
+         Pattern[$CellContext`k, 
+          Blank[]], 
+         Pattern[$CellContext`j0, 
+          Blank[]], 
+         Pattern[$CellContext`l0, 
+          Blank[]], 
+         Pattern[$CellContext`tmax, 
+          Blank[]]] := First[
+         NDSolve[{
+           Thread[{
+              Derivative[1][$CellContext`jd][$CellContext`t], 
+              Derivative[
+              1][$CellContext`ld][$CellContext`t]} == \
+$CellContext`fDim[$CellContext`a, $CellContext`b, $CellContext`d, \
+$CellContext`e, $CellContext`k, 
+              $CellContext`jd[$CellContext`t], 
+              $CellContext`ld[$CellContext`t]]], $CellContext`jd[
+            0] == $CellContext`j0, $CellContext`ld[
+            0] == $CellContext`l0}, {$CellContext`jd, $CellContext`ld}, \
+{$CellContext`t, 0, $CellContext`tmax}]], $CellContext`fDim = 
+       Function[{$CellContext`\[Alpha], $CellContext`\[Beta], $CellContext`\
+\[Delta], $CellContext`\[Eta], 
+          K, $CellContext`j, $CellContext`l}, {$CellContext`\[Alpha] \
+$CellContext`j (1 - $CellContext`j/
+            K) - $CellContext`\[Beta] $CellContext`j $CellContext`l, \
+$CellContext`\[Delta] $CellContext`j $CellContext`l - $CellContext`\[Eta] \
+$CellContext`l}], $CellContext`equilibriumDim[
+         Pattern[$CellContext`a, 
+          Blank[]], 
+         Pattern[$CellContext`b, 
+          Blank[]], 
+         Pattern[$CellContext`d, 
+          Blank[]], 
+         Pattern[$CellContext`e, 
+          Blank[]], 
+         Pattern[$CellContext`k, 
+          Blank[]]] := {
+         Min[$CellContext`e/$CellContext`d, $CellContext`k], 
+         Max[($CellContext`a/$CellContext`b) (
+           1 - $CellContext`e/($CellContext`d $CellContext`k)), 0]}}; 
+     Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{4.004695954253948*^9, 4.0046959958169975`*^9, 
+  4.004696609019388*^9},
+ CellLabel->"Out[15]=",ExpressionUUID->"755e809e-b597-924b-897f-619ef3257d04"]
+}, Open  ]],
+
+Cell[TextData[{
+ StyleBox["Accuracy check: ",
+  FontWeight->"Bold"],
+ "\nThe dimensional model was solved twice, once with NDSolve\
+\[CloseCurlyQuote]s default error tolerances and once with PrecisionGoal and \
+AccuracyGoal set to 12. The largest difference between the two solutions over \
+200 years was 1.3 \[Times] 10\:207b\:2074 individuals (9.0 \[Times] 10\:207b\
+\:2078 relative to the largest population), while the tighter solve needed \
+418 time steps instead of 182. The default settings are therefore accurate \
+enough and are used for all simulations."
+}], "Text",
+ CellChangeTimes->{{4.0047006306192036`*^9, 4.0047006362613144`*^9}, {
+  4.0048529572064323`*^9, 
+  4.0048529588227882`*^9}},ExpressionUUID->"ef7c00c1-7415-e946-a5cd-\
+35ead5e68425"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"solDefault", "=", 
+    RowBox[{"simulateDim", "[", 
+     RowBox[{"1", ",", "0.001", ",", 
+      RowBox[{"10", "^", 
+       RowBox[{"-", "4"}]}], ",", "0.1", ",", "3000", ",", "500", ",", "500", 
+      ",", "200"}], "]"}]}], ";"}], "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"solTight", "=", 
+    RowBox[{"First", "@", 
+     RowBox[{"NDSolve", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Thread", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"jd", "'"}], "[", "t", "]"}], ",", 
+             RowBox[{
+              RowBox[{"ld", "'"}], "[", "t", "]"}]}], "}"}], "==", 
+           RowBox[{"fDim", "[", 
+            RowBox[{"1", ",", "0.001", ",", 
+             RowBox[{"10", "^", 
+              RowBox[{"-", "4"}]}], ",", "0.1", ",", "3000", ",", 
+             RowBox[{"jd", "[", "t", "]"}], ",", 
+             RowBox[{"ld", "[", "t", "]"}]}], "]"}]}], "]"}], ",", 
+         RowBox[{
+          RowBox[{"jd", "[", "0", "]"}], "==", "500"}], ",", 
+         RowBox[{
+          RowBox[{"ld", "[", "0", "]"}], "==", "500"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"jd", ",", "ld"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"t", ",", "0", ",", "200"}], "}"}], ",", 
+       RowBox[{"PrecisionGoal", "->", "12"}], ",", 
+       RowBox[{"AccuracyGoal", "->", "12"}], ",", 
+       RowBox[{"MaxSteps", "->", "Infinity"}]}], "]"}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{"maxDiff", "=", 
+   RowBox[{"Max", "@", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"Abs", "[", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"jd", "[", "t", "]"}], ",", 
+            RowBox[{"ld", "[", "t", "]"}]}], "}"}], "/.", " ", "solDefault"}],
+          ")"}], "-", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"jd", "[", "t", "]"}], ",", 
+            RowBox[{"ld", "[", "t", "]"}]}], "}"}], "/.", " ", "solTight"}], 
+         ")"}]}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"t", ",", "0", ",", "200", ",", "0.1"}], "}"}]}], "]"}]}]}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{"relDiff", "=", 
+   RowBox[{"maxDiff", "/", 
+    RowBox[{"Max", "@", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"jd", "[", "t", "]"}], ",", 
+          RowBox[{"ld", "[", "t", "]"}]}], "}"}], "/.", " ", "solTight"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"t", ",", "0", ",", "200", ",", "0.1"}], "}"}]}], "]"}]}]}]}],
+   "\[IndentingNewLine]"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"Length", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"jd", "/.", " ", "solDefault"}], ")"}], "[", "\"\<Grid\>\"", 
+     "]"}], "]"}], ",", 
+   RowBox[{"Length", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"jd", "/.", " ", "solTight"}], ")"}], "[", "\"\<Grid\>\"", 
+     "]"}], "]"}]}], "}"}]}], "Input",
+ CellChangeTimes->{4.004700316297884*^9},
+ CellLabel->"In[16]:=",ExpressionUUID->"218575e3-e565-6146-92e8-b6eaf711ef85"],
+
+Cell[BoxData["0.00012756393880408723`"], "Output",
+ CellChangeTimes->{4.0047003203351974`*^9},
+ CellLabel->"Out[18]=",ExpressionUUID->"eb922a55-b045-f64e-bad7-c74cf04d87cf"],
+
+Cell[BoxData["9.015952132761246`*^-8"], "Output",
+ CellChangeTimes->{4.0047003203351974`*^9},
+ CellLabel->"Out[19]=",ExpressionUUID->"c93a3cdb-f0fc-8f4a-872f-e42731bdaf72"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"182", ",", "418"}], "}"}]], "Output",
+ CellChangeTimes->{4.0047003203511047`*^9},
+ CellLabel->"Out[20]=",ExpressionUUID->"04e29244-12d3-f44d-9839-5f2146e45ca3"]
+}, Open  ]],
+
+Cell[TextData[{
+ StyleBox["\nNon-Dimensionalising\n",
+  FontWeight->"Bold"],
+ "These are the equations that allow us to non-dimensionalise the \
+predator-prey base model. \[Tau], J and L all have no units.\n",
+ StyleBox["\n",
+  FontWeight->"Bold"],
+ "\[Tau] = \[Alpha]t\nj(t) = ",
+ Cell[BoxData[
+  FormBox[
+   FractionBox["\[Eta]", "\[Delta]"], TraditionalForm]],ExpressionUUID->
+  "e586d2c2-e7d4-694c-8a17-041a42293a52"],
+ " \[CenterDot] J(\[Alpha]t)\nl(t) = ",
+ Cell[BoxData[
+  FormBox[
+   FractionBox["\[Alpha]", "\[Beta]"], TraditionalForm]],ExpressionUUID->
+  "2c6f1ad3-3611-7a46-8808-8016944edb5b"],
+ " \[CenterDot] L(\[Alpha]t)\n\nWe can substitute and simplify the \
+expressions using the chain rule to get the following equations.\n"
+}], "Text",
+ CellChangeTimes->{{4.004174700232782*^9, 4.004174708079289*^9}, {
+   4.004174855772684*^9, 4.004174884469266*^9}, {4.004174954609708*^9, 
+   4.0041749655744658`*^9}, {4.004174999560182*^9, 4.00417501989472*^9}, 
+   4.004175167240724*^9, {4.0041755129435663`*^9, 4.004175620136404*^9}, {
+   4.004175722618823*^9, 4.0041757556214237`*^9}, {4.004175812487496*^9, 
+   4.0041758544644537`*^9}, {4.0041759161303787`*^9, 
+   4.0041759887689734`*^9}, {4.004176026178166*^9, 4.004176040940819*^9}, {
+   4.004176073929775*^9, 4.0041762414589443`*^9}, {4.004176331168689*^9, 
+   4.0041763317161417`*^9}, {4.0041764430042553`*^9, 4.00417646343725*^9}, {
+   4.004177075417437*^9, 4.0041771404472303`*^9}, 4.0041771930932903`*^9, {
+   4.0041774989814367`*^9, 4.004177558648821*^9}, {4.004523666639984*^9, 
+   4.004523679381775*^9}, {4.004523743995556*^9, 4.004523794713564*^9}, {
+   4.0045238511528397`*^9, 4.00452385160861*^9}, {4.0045238999845543`*^9, 
+   4.0045240239613514`*^9}, {4.0045256603350067`*^9, 
+   4.0045256974086857`*^9}, {4.0045257778203583`*^9, 4.004525825430359*^9}, {
+   4.004525872881008*^9, 4.0045260047271595`*^9}, {4.00452606504282*^9, 
+   4.0045260741652107`*^9}, {4.004528099131443*^9, 4.004528099131443*^9}, {
+   4.004695552359974*^9, 4.00469557474292*^9}, {4.0046957875732517`*^9, 
+   4.0046958168564377`*^9}},ExpressionUUID->"8dff2ff1-c99f-6246-af41-\
+407a09d47331"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"J", "'"}], "[", "\[Tau]", "]"}], " ", "=", " ", 
+  RowBox[{
+   RowBox[{"J", 
+    RowBox[{"(", 
+     RowBox[{"1", " ", "-", 
+      FractionBox["J", "J\[Infinity]"]}], ")"}]}], " ", "-", " ", "LJ"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"L", "'"}], "[", "\[Tau]", "]"}], " ", "=", " ", 
+  RowBox[{"\[CapitalGamma]L", 
+   RowBox[{"(", 
+    RowBox[{"J", " ", "-", " ", "1"}], ")"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"\[CapitalGamma]", " ", "=", " ", 
+  FractionBox["\[Eta]", "\[Alpha]"]}], "\[IndentingNewLine]", 
+ RowBox[{"J\[Infinity]", "=", 
+  RowBox[{"\[Delta]K", "/", "\[Eta]"}]}]}], "Text",
+ CellChangeTimes->{{4.004174700232782*^9, 4.004174708079289*^9}, {
+   4.004174855772684*^9, 4.004174884469266*^9}, {4.004174954609708*^9, 
+   4.0041749655744658`*^9}, {4.004174999560182*^9, 4.00417501989472*^9}, 
+   4.004175167240724*^9, {4.0041755129435663`*^9, 4.004175620136404*^9}, {
+   4.004175722618823*^9, 4.0041757556214237`*^9}, {4.004175812487496*^9, 
+   4.0041758544644537`*^9}, {4.0041759161303787`*^9, 
+   4.0041759887689734`*^9}, {4.004176026178166*^9, 4.004176040940819*^9}, {
+   4.004176073929775*^9, 4.0041762414589443`*^9}, {4.004176331168689*^9, 
+   4.0041763317161417`*^9}, {4.0041764430042553`*^9, 4.00417646343725*^9}, {
+   4.004177075417437*^9, 4.0041771404472303`*^9}, {4.004177295048832*^9, 
+   4.004177400532319*^9}, {4.004177489956235*^9, 4.004177525880372*^9}, {
+   4.004177560483534*^9, 4.004177574891109*^9}, {4.004523858805605*^9, 
+   4.004523868004036*^9}, {4.004526179345175*^9, 4.0045263371192913`*^9}, {
+   4.0045284005303993`*^9, 4.0045284743127193`*^9}, 
+   4.0045309875898037`*^9},ExpressionUUID->"6c7b4a1e-89ba-46ce-af2b-\
+abf8cd886a88"],
+
+Cell["\<\
+
+The five original parameters have been reduced to two . \[CapitalGamma] is \
+the turtle death rate relative to the jellyfish birth rate, and J\[Infinity] \
+is the scaled carrying capacity, which measures how far above the turtles' \
+break - even point the jellyfish population can grow .\
+\>", "Text",
+ CellChangeTimes->{{4.004174700232782*^9, 4.004174708079289*^9}, {
+   4.004174855772684*^9, 4.004174884469266*^9}, {4.004174954609708*^9, 
+   4.0041749655744658`*^9}, {4.004174999560182*^9, 4.00417501989472*^9}, 
+   4.004175167240724*^9, {4.0041755129435663`*^9, 4.004175620136404*^9}, {
+   4.004175722618823*^9, 4.0041757556214237`*^9}, {4.004175812487496*^9, 
+   4.0041758544644537`*^9}, {4.0041759161303787`*^9, 
+   4.0041759887689734`*^9}, {4.004176026178166*^9, 4.004176040940819*^9}, {
+   4.004176073929775*^9, 4.0041762414589443`*^9}, {4.004176331168689*^9, 
+   4.0041763317161417`*^9}, {4.0041764430042553`*^9, 4.00417646343725*^9}, {
+   4.004177075417437*^9, 4.004177081383339*^9}, {4.0045263482659416`*^9, 
+   4.004526350783596*^9}, {4.004528519284233*^9, 
+   4.004528532886675*^9}},ExpressionUUID->"989f9a16-13e4-46e8-b061-\
+1dee21bf50c5"],
+
+Cell[BoxData[
+ RowBox[{"f", "=", 
+  RowBox[{"Function", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"\[CapitalGamma]", ",", "jInf", ",", "j", ",", "l"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"j", " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", 
+          RowBox[{"j", "/", "jInf"}]}], ")"}]}], "-", 
+       RowBox[{"j", " ", "l"}]}], ",", 
+      RowBox[{"\[CapitalGamma]", " ", "l", " ", 
+       RowBox[{"(", 
+        RowBox[{"j", "-", "1"}], ")"}]}]}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{4.0045285967574368`*^9},
+ CellLabel->"In[1]:=",ExpressionUUID->"8fa67fe3-5467-994b-a76f-c8e384fb74e1"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Function", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"\[CapitalGamma]", ",", "jInf", ",", "j", ",", "l"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"j", " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", 
+          FractionBox["j", "jInf"]}], ")"}]}], "-", 
+       RowBox[{"j", " ", "l"}]}], ",", 
+      RowBox[{"\[CapitalGamma]", " ", "l", " ", 
+       RowBox[{"(", 
+        RowBox[{"j", "-", "1"}], ")"}]}]}], "}"}]}], "]"}], 
+  "\[IndentingNewLine]"}]], "Input",
+ CellChangeTimes->{{4.004531007503269*^9, 
+  4.0045310075052814`*^9}},ExpressionUUID->"5203bbf1-2387-8741-8fad-\
+55f3f397d96f"],
+
+Cell[TextData[{
+ StyleBox["Time-Evolution and Phase Diagram  for Base Model\n\n",
+  FontWeight->"Bold"],
+ "In the phase diagram, the green dashed line is the jellyfish nullcline L = \
+1 \[Minus] J/J\[Infinity] and the orange dashed line is the turtle nullcline \
+J = 1. They cross at the coexistence point E2 (red). The black dot is the \
+starting point. In the time series, the dashed lines mark the predicted \
+equilibrium."
+}], "Text",
+ CellChangeTimes->{{4.0045308358344154`*^9, 4.0045308624111767`*^9}, {
+   4.0045309671945953`*^9, 4.0045309701555767`*^9}, {4.0045438344614506`*^9, 
+   4.0045438350950947`*^9}, {4.0045949529832*^9, 4.0045949575222664`*^9}, {
+   4.0045951584564266`*^9, 4.0045951798986473`*^9}, {4.0048534378826733`*^9, 
+   4.0048534478632107`*^9}, 
+   4.004854592737747*^9},ExpressionUUID->"932e1fdf-9bae-b346-af3c-\
+84cb6b127125"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"simulate", "[", 
+    RowBox[{"g_", ",", "k_", ",", "j0_", ",", "l0_", ",", "tmax_"}], "]"}], ":=", 
+   RowBox[{"First", "@", 
+    RowBox[{"NDSolve", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Thread", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"J", "'"}], "[", "\[Tau]", "]"}], ",", 
+            RowBox[{
+             RowBox[{"L", "'"}], "[", "\[Tau]", "]"}]}], "}"}], "==", 
+          RowBox[{"f", "[", 
+           RowBox[{"g", ",", "k", ",", 
+            RowBox[{"J", "[", "\[Tau]", "]"}], ",", 
+            RowBox[{"L", "[", "\[Tau]", "]"}]}], "]"}]}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"J", "[", "0", "]"}], "==", "j0"}], ",", 
+        RowBox[{
+         RowBox[{"L", "[", "0", "]"}], "==", "l0"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"J", ",", "L"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"\[Tau]", ",", "0", ",", "tmax"}], "}"}]}], "]"}]}]}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"equilibrium", "[", "k_", "]"}], ":=", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"Min", "[", 
+     RowBox[{"1", ",", "k"}], "]"}], ",", 
+    RowBox[{"Max", "[", 
+     RowBox[{
+      RowBox[{"1", "-", 
+       RowBox[{"1", "/", "k"}]}], ",", "0"}], "]"}]}], "}"}]}]}], "Input",
+ CellChangeTimes->{4.004529947778105*^9, 4.0045951994329147`*^9},
+ CellLabel->"In[2]:=",ExpressionUUID->"c4b4020a-92a8-3649-9308-a8ed11af53ea"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "sol", ",", "eq", ",", "jmax", ",", "lmax", ",", "timePlot", ",", 
+       "phasePlot"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"sol", "=", 
+       RowBox[{"simulate", "[", 
+        RowBox[{"g", ",", "k", ",", "j0", ",", "l0", ",", "tmax"}], "]"}]}], ";",
+       "\[IndentingNewLine]", 
+      RowBox[{"eq", "=", 
+       RowBox[{"equilibrium", "[", "k", "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"jmax", "=", 
+       RowBox[{"1.2", " ", 
+        RowBox[{"Max", "[", 
+         RowBox[{"k", ",", "j0", ",", "1.5"}], "]"}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"lmax", "=", 
+       RowBox[{"1.2", " ", 
+        RowBox[{"Max", "[", 
+         RowBox[{
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"L", "[", "t", "]"}], "/.", " ", "sol"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"t", ",", "0", ",", "tmax", ",", 
+              RowBox[{"tmax", "/", "200"}]}], "}"}]}], "]"}], ",", "1"}], 
+         "]"}]}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"timePlot", "=", 
+       RowBox[{"Plot", "[", 
+        RowBox[{
+         RowBox[{"Evaluate", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"J", "[", "\[Tau]", "]"}], ",", 
+             RowBox[{"L", "[", "\[Tau]", "]"}]}], "}"}], "/.", " ", "sol"}], 
+          "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Tau]", ",", "0", ",", "tmax"}], "}"}], ",", 
+         RowBox[{"PlotStyle", "->", 
+          RowBox[{"{", 
+           RowBox[{"Blue", ",", "Red"}], "}"}]}], ",", 
+         RowBox[{"PlotLegends", "->", 
+          RowBox[{"{", 
+           
+           RowBox[{"\"\<J (jellyfish)\>\"", 
+            ",", "\"\<L (leatherback turtles)\>\""}], "}"}]}], ",", 
+         RowBox[{"AxesLabel", "->", 
+          RowBox[{"{", 
+           
+           RowBox[{"\"\<\[Tau]\>\"", 
+            ",", "\"\<Scaled population (J, L)\>\""}], "}"}]}], ",", 
+         RowBox[{"PlotRange", "->", "All"}], ",", 
+         RowBox[{"GridLines", "->", 
+          RowBox[{"{", 
+           RowBox[{"None", ",", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"eq", "[", 
+                 RowBox[{"[", "1", "]"}], "]"}], ",", 
+                RowBox[{"Directive", "[", 
+                 RowBox[{"Blue", ",", "Dashed"}], "]"}]}], "}"}], ",", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"eq", "[", 
+                 RowBox[{"[", "2", "]"}], "]"}], ",", 
+                RowBox[{"Directive", "[", 
+                 RowBox[{"Red", ",", "Dashed"}], "]"}]}], "}"}]}], "}"}]}], 
+           "}"}]}], ",", 
+         RowBox[{"ImageSize", "->", "450"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"phasePlot", "=", 
+       RowBox[{"Show", "[", 
+        RowBox[{
+         RowBox[{"StreamPlot", "[", 
+          RowBox[{
+           RowBox[{"f", "[", 
+            RowBox[{"g", ",", "k", ",", "x", ",", "y"}], "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"x", ",", "0", ",", "jmax"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"y", ",", "0", ",", "lmax"}], "}"}], ",", 
+           RowBox[{"StreamColorFunction", "->", "None"}], ",", 
+           RowBox[{"StreamStyle", "->", "LightGray"}]}], "]"}], ",", 
+         RowBox[{"ParametricPlot", "[", 
+          RowBox[{
+           RowBox[{"Evaluate", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"J", "[", "\[Tau]", "]"}], ",", 
+               RowBox[{"L", "[", "\[Tau]", "]"}]}], "}"}], "/.", " ", "sol"}],
+             "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"\[Tau]", ",", "0", ",", "tmax"}], "}"}], ",", 
+           RowBox[{"PlotStyle", "->", 
+            RowBox[{"Directive", "[", 
+             RowBox[{"Purple", ",", "Thick"}], "]"}]}]}], "]"}], ",", 
+         RowBox[{"Graphics", "[", 
+          RowBox[{"{", 
+           RowBox[{"Black", ",", 
+            RowBox[{"PointSize", "[", "0.025", "]"}], ",", 
+            RowBox[{"Point", "[", 
+             RowBox[{"{", 
+              RowBox[{"j0", ",", "l0"}], "}"}], "]"}], ",", "Red", ",", 
+            RowBox[{"Point", "[", "eq", "]"}], ",", "Thick", ",", "Dashed", ",", 
+            RowBox[{"Darker", "[", "Green", "]"}], ",", 
+            RowBox[{"Line", "[", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{"0", ",", "1"}], "}"}], ",", 
+               RowBox[{"{", 
+                RowBox[{"k", ",", "0"}], "}"}]}], "}"}], "]"}], ",", "Orange",
+             ",", 
+            RowBox[{"Line", "[", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{"1", ",", "0"}], "}"}], ",", 
+               RowBox[{"{", 
+                RowBox[{"1", ",", "lmax"}], "}"}]}], "}"}], "]"}], ",", 
+            "Orange", ",", 
+            RowBox[{"Line", "[", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{"1", ",", "0"}], "}"}], ",", 
+               RowBox[{"{", 
+                RowBox[{"1", ",", "lmax"}], "}"}]}], "}"}], "]"}]}], "}"}], 
+          "]"}], ",", 
+         RowBox[{"Frame", "->", "True"}], ",", 
+         RowBox[{"FrameLabel", "->", 
+          RowBox[{"{", 
+           
+           RowBox[{"\"\<J (jellyfish)\>\"", 
+            ",", "\"\<L (leatherback turtles)\>\""}], "}"}]}], ",", 
+         RowBox[{"PlotRange", "->", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"0", ",", "jmax"}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "lmax"}], "}"}]}], "}"}]}], ",", 
+         RowBox[{"AspectRatio", "->", "1"}], ",", 
+         RowBox[{"ImageSize", "->", "350"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Row", "[", 
+       RowBox[{"{", 
+        RowBox[{"timePlot", ",", 
+         RowBox[{"Spacer", "[", "20", "]"}], ",", "phasePlot"}], "}"}], 
+       "]"}]}]}], "]"}], ",", 
+   RowBox[{"Style", "[", 
+    RowBox[{"\"\<Parameters\>\"", ",", "Bold"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"g", ",", "0.1", ",", "\"\<\[CapitalGamma]\>\""}], "}"}], ",", 
+     "0.05", ",", "3", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"k", ",", "3", ",", "\"\<J\[Infinity]\>\""}], "}"}], ",", "0.5",
+      ",", "10", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   "Delimiter", ",", 
+   RowBox[{"Style", "[", 
+    RowBox[{"\"\<Initial conditions\>\"", ",", "Bold"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"j0", ",", "0.5", ",", "\"\<J(0)\>\""}], "}"}], ",", "0.01", ",",
+      "3", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"l0", ",", "0.5", ",", "\"\<L(0)\>\""}], "}"}], ",", "0.01", ",",
+      "3", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   "Delimiter", ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"tmax", ",", "200", ",", "\"\<\[Tau] max\>\""}], "}"}], ",", 
+     "10", ",", "300", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"SaveDefinitions", "->", "True"}]}], "]"}]], "Input",
+ CellChangeTimes->{
+  4.004595208979208*^9, {4.0046962417035275`*^9, 4.0046962576398067`*^9}, {
+   4.0046964555166645`*^9, 4.004696456901409*^9}, {4.0046965045736694`*^9, 
+   4.004696504985754*^9}, {4.004696573047737*^9, 4.0046965747549744`*^9}, {
+   4.004702866232601*^9, 4.004702877731556*^9}, {4.0047029083657417`*^9, 
+   4.0047029116280727`*^9}, {4.0047029547831306`*^9, 4.004702967961199*^9}, {
+   4.0047030476816864`*^9, 4.0047030832684574`*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"f135192a-84f8-e644-b2a3-9b7cae0b5ba1"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`g$$ = 0.1, $CellContext`j0$$ = 
+    0.5, $CellContext`k$$ = 3, $CellContext`l0$$ = 0.5, $CellContext`tmax$$ = 
+    200, Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{
+      Hold[
+       Style["Parameters", Bold]], Manipulate`Dump`ThisIsNotAControl, 
+      ControlType -> None}, {{
+       Hold[$CellContext`g$$], 0.1, "\[CapitalGamma]"}, 0.05, 3, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`k$$], 3, "J\[Infinity]"}, 0.5, 10, ControlType -> 
+      Manipulator}, {
+      Hold[
+       Style["Initial conditions", Bold]], Manipulate`Dump`ThisIsNotAControl, 
+      ControlType -> None}, {{
+       Hold[$CellContext`j0$$], 0.5, "J(0)"}, 0.01, 3, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`l0$$], 0.5, "L(0)"}, 0.01, 3, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`tmax$$], 200, "\[Tau] max"}, 10, 300, ControlType -> 
+      Manipulator}}, Typeset`size$$ = Automatic, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`g$$ = 0.1, $CellContext`j0$$ = 
+        0.5, $CellContext`k$$ = 3, $CellContext`l0$$ = 
+        0.5, $CellContext`tmax$$ = 200}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`sol$, $CellContext`eq$, $CellContext`jmax$, \
+$CellContext`lmax$, $CellContext`timePlot$, $CellContext`phasePlot$}, \
+$CellContext`sol$ = $CellContext`simulate[$CellContext`g$$, $CellContext`k$$, \
+$CellContext`j0$$, $CellContext`l0$$, $CellContext`tmax$$]; $CellContext`eq$ = \
+$CellContext`equilibrium[$CellContext`k$$]; $CellContext`jmax$ = 
+         1.2 Max[$CellContext`k$$, $CellContext`j0$$, 
+            1.5]; $CellContext`lmax$ = 1.2 Max[
+            Table[
+             ReplaceAll[
+              $CellContext`L[$CellContext`t], $CellContext`sol$], \
+{$CellContext`t, 0, $CellContext`tmax$$, $CellContext`tmax$$/200}], 
+            1]; $CellContext`timePlot$ = Plot[
+           Evaluate[
+            ReplaceAll[{
+              $CellContext`J[$CellContext`\[Tau]], 
+              $CellContext`L[$CellContext`\[Tau]]}, $CellContext`sol$]], \
+{$CellContext`\[Tau], 0, $CellContext`tmax$$}, PlotStyle -> {Blue, Red}, 
+           PlotLegends -> {"J (jellyfish)", "L (leatherback turtles)"}, 
+           AxesLabel -> {"\[Tau]", "Scaled population (J, L)"}, PlotRange -> 
+           All, GridLines -> {None, {{
+               Part[$CellContext`eq$, 1], 
+               Directive[Blue, Dashed]}, {
+               Part[$CellContext`eq$, 2], 
+               Directive[Red, Dashed]}}}, ImageSize -> 
+           450]; $CellContext`phasePlot$ = Show[
+           StreamPlot[
+            $CellContext`f[$CellContext`g$$, $CellContext`k$$, \
+$CellContext`x, $CellContext`y], {$CellContext`x, 
+             0, $CellContext`jmax$}, {$CellContext`y, 0, $CellContext`lmax$}, 
+            StreamColorFunction -> None, StreamStyle -> LightGray], 
+           ParametricPlot[
+            Evaluate[
+             ReplaceAll[{
+               $CellContext`J[$CellContext`\[Tau]], 
+               $CellContext`L[$CellContext`\[Tau]]}, $CellContext`sol$]], \
+{$CellContext`\[Tau], 0, $CellContext`tmax$$}, PlotStyle -> 
+            Directive[Purple, Thick]], 
+           Graphics[{Black, 
+             PointSize[0.025], 
+             Point[{$CellContext`j0$$, $CellContext`l0$$}], Red, 
+             Point[$CellContext`eq$], Thick, Dashed, 
+             Darker[Green], 
+             Line[{{0, 1}, {$CellContext`k$$, 0}}], Orange, 
+             Line[{{1, 0}, {1, $CellContext`lmax$}}], Orange, 
+             Line[{{1, 0}, {1, $CellContext`lmax$}}]}], Frame -> True, 
+           FrameLabel -> {"J (jellyfish)", "L (leatherback turtles)"}, 
+           PlotRange -> {{0, $CellContext`jmax$}, {0, $CellContext`lmax$}}, 
+           AspectRatio -> 1, ImageSize -> 350]; Row[{$CellContext`timePlot$, 
+           Spacer[20], $CellContext`phasePlot$}]], "Specifications" :> {
+        Style[
+        "Parameters", Bold], {{$CellContext`g$$, 0.1, "\[CapitalGamma]"}, 
+         0.05, 3, Appearance -> 
+         "Labeled"}, {{$CellContext`k$$, 3, "J\[Infinity]"}, 0.5, 10, 
+         Appearance -> "Labeled"}, Delimiter, 
+        Style[
+        "Initial conditions", Bold], {{$CellContext`j0$$, 0.5, "J(0)"}, 0.01, 
+         3, Appearance -> "Labeled"}, {{$CellContext`l0$$, 0.5, "L(0)"}, 0.01,
+          3, Appearance -> "Labeled"}, 
+        Delimiter, {{$CellContext`tmax$$, 200, "\[Tau] max"}, 10, 300, 
+         Appearance -> "Labeled"}}, "Options" :> {}, "DefaultOptions" :> {}],
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>({$CellContext`simulate[
+         Pattern[$CellContext`g, 
+          Blank[]], 
+         Pattern[$CellContext`k, 
+          Blank[]], 
+         Pattern[$CellContext`j0, 
+          Blank[]], 
+         Pattern[$CellContext`l0, 
+          Blank[]], 
+         Pattern[$CellContext`tmax, 
+          Blank[]]] := First[
+         NDSolve[{
+           Thread[{
+              Derivative[1][$CellContext`J][$CellContext`\[Tau]], 
+              Derivative[
+              1][$CellContext`L][$CellContext`\[Tau]]} == \
+$CellContext`f[$CellContext`g, $CellContext`k, 
+              $CellContext`J[$CellContext`\[Tau]], 
+              $CellContext`L[$CellContext`\[Tau]]]], $CellContext`J[
+            0] == $CellContext`j0, $CellContext`L[
+            0] == $CellContext`l0}, {$CellContext`J, $CellContext`L}, \
+{$CellContext`\[Tau], 0, $CellContext`tmax}]], $CellContext`equilibrium[
+         Pattern[$CellContext`k, 
+          Blank[]]] := {
+         Min[1, $CellContext`k], 
+         Max[1 - 1/$CellContext`k, 0]}}; Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{
+  4.004595220903986*^9, 4.0045956899898033`*^9, 4.0046961803059425`*^9, 
+   4.0046963034677544`*^9, 4.004696459870348*^9, 4.00469650801021*^9, 
+   4.004696577317032*^9, 4.004702888207924*^9, 4.004703019204155*^9, 
+   4.0047030860202427`*^9, 4.004854602328785*^9, {4.004854650495001*^9, 
+   4.0048546585022984`*^9}},
+ CellLabel->"Out[4]=",ExpressionUUID->"b6aff31d-4cf3-a040-9ff6-4129a9197723"]
+}, Open  ]],
+
+Cell[TextData[StyleBox["",
+ FontWeight->"Bold"]], "Text",
+ CellChangeTimes->{{4.004530913241585*^9, 4.0045309216394634`*^9}, {
+  4.0045309586445465`*^9, 4.004530962438263*^9}, {4.0047006710658092`*^9, 
+  4.004700671659725*^9}},ExpressionUUID->"82475b41-8558-3847-8fac-\
+50cfca46e2fb"],
+
+Cell[TextData[{
+ StyleBox["Bifurcation Diagram for Base Model\n",
+  FontWeight->"Bold"],
+ "The bifurcation diagram shows how the long-term turtle population L* \
+depends on the scaled carrying capacity J\[Infinity] = \[Delta]K/\[Eta]. \
+There are two branches of equilibria. On the turtle-free branch, L* = 0 (E1), \
+turtles are extinct and jellyfish sit at carrying capacity. On the \
+coexistence branch, L* = 1 \[Minus] 1/J\[Infinity] (E2), both species \
+persist. Solid lines show stable equilibria and dashed lines unstable ones.\n\
+\nThe two branches cross at J\[Infinity] = 1 and exchange stability, which is \
+a transcritical bifurcation. For J\[Infinity] < 1 the turtle-free state is \
+stable and turtles always die out. For J\[Infinity] > 1 it becomes unstable \
+and the coexistence state takes over. In real units, leatherbacks survive \
+only if \[Delta]K > \[Eta]: jellyfish at carrying capacity must sustain \
+turtle reproduction faster than turtles die.\n\nThe black points are \
+numerical checks. For each J\[Infinity], the model is simulated from J(0) = \
+L(0) = 0.5 for a long time, and the final turtle population is plotted. The \
+points lie on the stable branches, confirming the analysis. Changing \
+\[CapitalGamma] does not move the branches, because \[CapitalGamma] only \
+affects how fast equilibrium is reached, not where it is. Near J\[Infinity] = \
+1, convergence becomes very slow, so the point there may sit slightly off the \
+line."
+}], "Text",
+ CellChangeTimes->{{4.0045309302042713`*^9, 4.004530956228401*^9}, {
+  4.0047007489028263`*^9, 
+  4.0047007587793846`*^9}},ExpressionUUID->"e4e1505d-c2b2-cf48-a857-\
+4cc0c716ddc5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", "sweep", "}"}], ",", 
+     RowBox[{
+      RowBox[{"sweep", "=", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"k", ",", 
+           RowBox[{
+            RowBox[{"L", "[", "tEnd", "]"}], "/.", " ", 
+            RowBox[{"simulate", "[", 
+             RowBox[{"g", ",", "k", ",", "0.5", ",", "0.5", ",", "tEnd"}], 
+             "]"}]}]}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"k", ",", "0.2", ",", "kMax", ",", "0.2"}], "}"}]}], 
+        "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Legended", "[", 
+       RowBox[{
+        RowBox[{"Show", "[", 
+         RowBox[{
+          RowBox[{"Plot", "[", 
+           RowBox[{"0", ",", 
+            RowBox[{"{", 
+             RowBox[{"k", ",", "0.2", ",", "1"}], "}"}], ",", 
+            RowBox[{"PlotStyle", "->", 
+             RowBox[{"Directive", "[", 
+              RowBox[{"Thick", ",", "Blue"}], "]"}]}]}], "]"}], ",", 
+          RowBox[{"Plot", "[", 
+           RowBox[{"0", ",", 
+            RowBox[{"{", 
+             RowBox[{"k", ",", "1", ",", "kMax"}], "}"}], ",", 
+            RowBox[{"PlotStyle", "->", 
+             RowBox[{"Directive", "[", 
+              RowBox[{"Thick", ",", "Blue", ",", "Dashed"}], "]"}]}]}], "]"}],
+           ",", 
+          RowBox[{"Plot", "[", 
+           RowBox[{
+            RowBox[{"1", "-", 
+             RowBox[{"1", "/", "k"}]}], ",", 
+            RowBox[{"{", 
+             RowBox[{"k", ",", "1", ",", "kMax"}], "}"}], ",", 
+            RowBox[{"PlotStyle", "->", 
+             RowBox[{"Directive", "[", 
+              RowBox[{"Thick", ",", "Red"}], "]"}]}]}], "]"}], ",", 
+          RowBox[{"Plot", "[", 
+           RowBox[{
+            RowBox[{"1", "-", 
+             RowBox[{"1", "/", "k"}]}], ",", 
+            RowBox[{"{", 
+             RowBox[{"k", ",", "0.6", ",", "1"}], "}"}], ",", 
+            RowBox[{"PlotStyle", "->", 
+             RowBox[{"Directive", "[", 
+              RowBox[{"Thick", ",", "Red", ",", "Dashed"}], "]"}]}]}], "]"}], 
+          ",", 
+          RowBox[{"ListPlot", "[", 
+           RowBox[{"sweep", ",", 
+            RowBox[{"PlotStyle", "->", 
+             RowBox[{"Directive", "[", 
+              RowBox[{"Black", ",", 
+               RowBox[{"PointSize", "[", "0.015", "]"}]}], "]"}]}]}], "]"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            
+            RowBox[{"\"\<J\[Infinity] = \[Delta]K/\[Eta]\>\"", 
+             ",", "\"\<L* (scaled leatherback population)\>\""}], "}"}]}], ",", 
+          RowBox[{"GridLines", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"{", "1", "}"}], ",", "None"}], "}"}]}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"0.2", ",", "kMax"}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "0.7"}], ",", "1"}], "}"}]}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "450"}]}], "]"}], ",", 
+        RowBox[{"LineLegend", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"Directive", "[", 
+             RowBox[{"Thick", ",", "Blue"}], "]"}], ",", 
+            RowBox[{"Directive", "[", 
+             RowBox[{"Thick", ",", "Red"}], "]"}], ",", 
+            RowBox[{"Directive", "[", 
+             RowBox[{"Thick", ",", "Gray", ",", "Dashed"}], "]"}]}], "}"}], ",", 
+          RowBox[{"{", 
+           
+           RowBox[{"\"\<Turtle-free branch (E1)\>\"", 
+            ",", "\"\<Coexistence branch (E2)\>\"", ",", "\"\<Unstable\>\""}],
+            "}"}]}], "]"}]}], "]"}]}]}], "]"}], ",", 
+   RowBox[{"Style", "[", 
+    RowBox[{"\"\<Parameters\>\"", ",", "Bold"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"g", ",", "0.1", ",", "\"\<\[CapitalGamma]\>\""}], "}"}], ",", 
+     "0.05", ",", "3", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"tEnd", ",", "2000", ",", "\"\<\[Tau] end\>\""}], "}"}], ",", 
+     "200", ",", "5000", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"kMax", ",", "5", ",", "\"\<J\[Infinity] max\>\""}], "}"}], ",",
+      "2", ",", "10", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"ContinuousAction", "->", "False"}], ",", 
+   RowBox[{"SaveDefinitions", "->", "True"}]}], "]"}]], "Input",
+ CellChangeTimes->{
+  4.0047008190891266`*^9, {4.0047038579009857`*^9, 4.004703857996338*^9}},
+ CellLabel->"In[27]:=",ExpressionUUID->"0d414172-fa77-d547-953e-94785cee6df6"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`g$$ = 0.1, $CellContext`kMax$$ = 
+    5, $CellContext`tEnd$$ = 2000, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{
+      Hold[
+       Style["Parameters", Bold]], Manipulate`Dump`ThisIsNotAControl, 
+      ControlType -> None}, {{
+       Hold[$CellContext`g$$], 0.1, "\[CapitalGamma]"}, 0.05, 3, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`tEnd$$], 2000, "\[Tau] end"}, 200, 5000, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`kMax$$], 5, "J\[Infinity] max"}, 2, 10, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    523.8158650970458, {111.89134714601744`, 116.4768941892143}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`g$$ = 0.1, $CellContext`kMax$$ = 
+        5, $CellContext`tEnd$$ = 2000}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`sweep$}, $CellContext`sweep$ = 
+         Table[{$CellContext`k, 
+            ReplaceAll[
+             $CellContext`L[$CellContext`tEnd$$], 
+             $CellContext`simulate[$CellContext`g$$, $CellContext`k, 0.5, 
+              0.5, $CellContext`tEnd$$]]}, {$CellContext`k, 
+            0.2, $CellContext`kMax$$, 0.2}]; Legended[
+          Show[
+           Plot[
+           0, {$CellContext`k, 0.2, 1}, PlotStyle -> Directive[Thick, Blue]], 
+           
+           Plot[
+           0, {$CellContext`k, 1, $CellContext`kMax$$}, PlotStyle -> 
+            Directive[Thick, Blue, Dashed]], 
+           Plot[
+           1 - 1/$CellContext`k, {$CellContext`k, 1, $CellContext`kMax$$}, 
+            PlotStyle -> Directive[Thick, Red]], 
+           Plot[
+           1 - 1/$CellContext`k, {$CellContext`k, 0.6, 1}, PlotStyle -> 
+            Directive[Thick, Red, Dashed]], 
+           ListPlot[$CellContext`sweep$, PlotStyle -> Directive[Black, 
+              PointSize[0.015]]], Frame -> True, 
+           FrameLabel -> {
+            "J\[Infinity] = \[Delta]K/\[Eta]", 
+             "L* (scaled leatherback population)"}, GridLines -> {{1}, None}, 
+           PlotRange -> {{0.2, $CellContext`kMax$$}, {-0.7, 1}}, ImageSize -> 
+           450], 
+          LineLegend[{
+            Directive[Thick, Blue], 
+            Directive[Thick, Red], 
+            Directive[Thick, Gray, Dashed]}, {
+           "Turtle-free branch (E1)", "Coexistence branch (E2)", 
+            "Unstable"}]]], "Specifications" :> {
+        Style[
+        "Parameters", Bold], {{$CellContext`g$$, 0.1, "\[CapitalGamma]"}, 
+         0.05, 3, Appearance -> 
+         "Labeled"}, {{$CellContext`tEnd$$, 2000, "\[Tau] end"}, 200, 5000, 
+         Appearance -> 
+         "Labeled"}, {{$CellContext`kMax$$, 5, "J\[Infinity] max"}, 2, 10, 
+         Appearance -> "Labeled"}}, "Options" :> {ContinuousAction -> False}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      785.2023967285156, {133.61001902101742`, 138.1955660642143}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>({$CellContext`simulate[
+         Pattern[$CellContext`g, 
+          Blank[]], 
+         Pattern[$CellContext`k, 
+          Blank[]], 
+         Pattern[$CellContext`j0, 
+          Blank[]], 
+         Pattern[$CellContext`l0, 
+          Blank[]], 
+         Pattern[$CellContext`tmax, 
+          Blank[]]] := First[
+         NDSolve[{
+           Thread[{
+              Derivative[1][$CellContext`J][$CellContext`\[Tau]], 
+              Derivative[
+              1][$CellContext`L][$CellContext`\[Tau]]} == \
+$CellContext`f[$CellContext`g, $CellContext`k, 
+              $CellContext`J[$CellContext`\[Tau]], 
+              $CellContext`L[$CellContext`\[Tau]]]], $CellContext`J[
+            0] == $CellContext`j0, $CellContext`L[
+            0] == $CellContext`l0}, {$CellContext`J, $CellContext`L}, \
+{$CellContext`\[Tau], 0, $CellContext`tmax}]], $CellContext`f = 
+       Function[{$CellContext`\[CapitalGamma], $CellContext`jInf, \
+$CellContext`j, $CellContext`l}, {$CellContext`j (
+            1 - $CellContext`j/$CellContext`jInf) - $CellContext`j \
+$CellContext`l, $CellContext`\[CapitalGamma] $CellContext`l ($CellContext`j - 
+           1)}]}; Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{4.0047008230581017`*^9, 4.004703861052809*^9},
+ CellLabel->"Out[27]=",ExpressionUUID->"b39bef5f-9c0d-d743-ba76-f2ff6df7b267"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1140.6, 568.8},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+Magnification:>0.8 Inherited,
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"6d4b8242-ad67-4f2e-b327-ba4062603ec9"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 394, 6, 77, "Title",ExpressionUUID->"7e8fc958-8eb3-48dc-9cab-3ff8f763c2c0"],
+Cell[973, 30, 1905, 29, 219, "Text",ExpressionUUID->"f152c665-6975-40e0-b8ae-965341d2667f"],
+Cell[2881, 61, 1343, 25, 94, "Text",ExpressionUUID->"ef373825-679e-48be-b2be-caed86732221"],
+Cell[4227, 88, 2003, 32, 79, "Text",ExpressionUUID->"3a477845-bd33-4dfb-8d51-74df711d1a6b"],
+Cell[6233, 122, 2503, 74, 83, "Input",ExpressionUUID->"4314376e-bc67-7e4a-9fdb-c4a35f35169a"],
+Cell[CellGroupData[{
+Cell[8761, 200, 5065, 131, 129, "Input",ExpressionUUID->"af36dda9-b463-cb47-9dc2-8088f0fd51ff"],
+Cell[13829, 333, 7281, 151, 278, "Output",ExpressionUUID->"755e809e-b597-924b-897f-619ef3257d04"]
+}, Open  ]],
+Cell[21125, 487, 759, 14, 79, "Text",ExpressionUUID->"ef7c00c1-7415-e946-a5cd-35ead5e68425"],
+Cell[CellGroupData[{
+Cell[21909, 505, 3240, 94, 159, "Input",ExpressionUUID->"218575e3-e565-6146-92e8-b6eaf711ef85"],
+Cell[25152, 601, 173, 2, 25, "Output",ExpressionUUID->"eb922a55-b045-f64e-bad7-c74cf04d87cf"],
+Cell[25328, 605, 172, 2, 25, "Output",ExpressionUUID->"c93a3cdb-f0fc-8f4a-872f-e42731bdaf72"],
+Cell[25503, 609, 200, 4, 25, "Output",ExpressionUUID->"04e29244-12d3-f44d-9839-5f2146e45ca3"]
+}, Open  ]],
+Cell[25718, 616, 2136, 39, 191, "Text",ExpressionUUID->"8dff2ff1-c99f-6246-af41-407a09d47331"],
+Cell[27857, 657, 1742, 34, 107, "Text",ExpressionUUID->"6c7b4a1e-89ba-46ce-af2b-abf8cd886a88"],
+Cell[29602, 693, 1163, 19, 62, "Text",ExpressionUUID->"989f9a16-13e4-46e8-b061-1dee21bf50c5"],
+Cell[30768, 714, 653, 18, 22, "Input",ExpressionUUID->"8fa67fe3-5467-994b-a76f-c8e384fb74e1"],
+Cell[31424, 734, 673, 20, 55, "Input",ExpressionUUID->"5203bbf1-2387-8741-8fad-55f3f397d96f"],
+Cell[32100, 756, 853, 15, 79, "Text",ExpressionUUID->"932e1fdf-9bae-b346-af3c-84cb6b127125"],
+Cell[32956, 773, 1503, 42, 53, "Input",ExpressionUUID->"c4b4020a-92a8-3649-9308-a8ed11af53ea"],
+Cell[CellGroupData[{
+Cell[34484, 819, 8066, 204, 205, "Input",ExpressionUUID->"f135192a-84f8-e644-b2a3-9b7cae0b5ba1"],
+Cell[42553, 1025, 7023, 139, 34, "Output",ExpressionUUID->"b6aff31d-4cf3-a040-9ff6-4129a9197723"]
+}, Open  ]],
+Cell[49591, 1167, 284, 5, 27, "Text",ExpressionUUID->"82475b41-8558-3847-8fac-50cfca46e2fb"],
+Cell[49878, 1174, 1654, 26, 184, "Text",ExpressionUUID->"e4e1505d-c2b2-cf48-a857-4cc0c716ddc5"],
+Cell[CellGroupData[{
+Cell[51557, 1204, 4868, 122, 129, "Input",ExpressionUUID->"0d414172-fa77-d547-953e-94785cee6df6"],
+Cell[56428, 1328, 5302, 111, 285, "Output",ExpressionUUID->"b39bef5f-9c0d-d743-ba76-f2ff6df7b267"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
